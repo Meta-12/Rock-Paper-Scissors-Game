@@ -1,0 +1,128 @@
+/* Google fonts */
+@import url("https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&family=Koulen&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary-color: rgb(106, 16, 185);
+  --bg-color: rgb(231, 227, 227);
+  --card-bg: #fff;
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color);
+}
+
+.container {
+  background-color: var(--card-bg);
+  padding: 2rem 4rem;
+  border-radius: 16px;
+  box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px;
+  width: 90%;
+  max-width: 700px;
+}
+
+.result_image {
+  display: flex;
+  gap: 6rem;
+  justify-content: center;
+}
+
+.user_result {
+  transform: rotate(90deg);
+}
+
+.cpu_result {
+  transform: rotate(-90deg) rotateY(180deg);
+}
+
+.result_image img {
+  width: 100px;
+  transition: transform var(--transition);
+}
+
+.result_image img:hover {
+  transform: scale(1.1);
+}
+
+.result {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-align: center;
+  margin-top: 30px;
+}
+
+.option_images {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  gap: 1rem;
+}
+
+.option_image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.option_image img {
+  width: 60px;
+}
+
+.option_image p {
+  font-size: 20px;
+  color: var(--primary-color);
+  margin-top: 10px;
+  pointer-events: none;
+}
+
+.option_image:hover,
+.option_image.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.container.start .user_result {
+  transform-origin: left;
+  animation: userShake 0.6s ease-in-out infinite;
+}
+
+@keyframes userShake {
+  0%,
+  100% {
+    transform: rotate(90deg) translateY(0);
+  }
+  50% {
+    transform: rotate(100deg) translateY(-5px);
+  }
+}
+
+.container.start .cpu_result {
+  transform-origin: right;
+  animation: cpuShake 0.6s ease-in-out infinite;
+}
+
+@keyframes cpuShake {
+  0%,
+  100% {
+    transform: rotate(-90deg) rotateY(180deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-100deg) rotateY(180deg) translateY(-5px);
+  }
+}
